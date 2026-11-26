@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Shams Shabbir · Robotics & Computer Vision Engineer</title>
+<meta name="description" content="Portfolio of Muhammad Shams Shabbir: industrial robot perception, machine-vision inspection and PLC-integrated automation in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18202b; --ink-2:#465263; --ink-3:#6b7585; --line:#e2e5ea; --wash:#f3f5f7; --paper:#fbfbfa;
+    --accent:#1f5fd1; --accent-wash:#eaf1fd; --ok:#1d7a4c; --ok-wash:#e7f4ec; --warm:#9a5b06;
+    --serif:"Newsreader", Georgia, serif; --sans:"DM Sans", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:30}
+
+  header.top{border-bottom:1px solid var(--line);background:rgba(251,251,250,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+  header.top .wrap{display:flex;align-items:center;gap:30px;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .mark{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 13px var(--sans);letter-spacing:.04em}
+  .brand .nm{font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.15}
+  .brand .nm small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3)}
+  nav.main{display:flex;gap:24px;font-size:14.5px;color:var(--ink-2)}
+  nav.main a{text-decoration:none}nav.main a:hover{color:var(--ink)}
+  .spacer{flex:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;font:500 14px var(--sans);color:var(--ink);cursor:pointer;text-decoration:none;transition:border-color .15s,box-shadow .15s,background .15s;white-space:nowrap}
+  .btn:hover{border-color:#c9ced5;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.btn.dark:hover{background:#2a3442}
+  .btn svg{width:16px;height:16px}
+
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+  .hero{padding:64px 0 36px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,60px);line-height:1.06;letter-spacing:-.022em;margin:0 0 22px;max-width:880px}
+  .hero p.lede{font-size:18px;color:var(--ink-2);max-width:720px;margin:0 0 26px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--ink-3);margin-bottom:28px}
+  .facts span{display:inline-flex;align-items:center;gap:8px}
+  .facts svg{width:15px;height:15px;color:var(--ink-3)}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+  .stats div{padding-right:18px}
+  .stats strong{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1}
+  .stats span{font-size:14px;color:var(--ink-2);display:block;margin-top:10px}
+
+  section.block{padding:72px 0 8px}
+  .shead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:6px}
+  .shead h2{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.015em;margin:0;line-height:1.1}
+  .sub{color:var(--ink-2);margin:10px 0 26px;max-width:720px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;background:#fff;padding:3px}
+  .seg button{border:0;background:none;font:500 13.5px var(--sans);color:var(--ink-2);padding:7px 13px;border-radius:6px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  .group-label{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:26px 0 12px;border-bottom:1px solid var(--line)}
+  .group-label b{font-weight:600;color:var(--ink)}
+  .list{list-style:none;margin:0;padding:0}
+  .row{display:grid;grid-template-columns:210px 1fr 170px;gap:28px;align-items:center;padding:22px 8px;border-bottom:1px solid var(--line);transition:background .15s}
+  .row:hover{background:var(--wash)}
+  .thumb{position:relative;display:block;width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#0d1117;cursor:pointer;padding:0}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+  .row:hover .thumb img{transform:scale(1.04)}
+  .thumb .ov{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .2s;background:rgba(13,17,23,.25)}
+  .row:hover .thumb .ov{opacity:1}
+  .thumb .ov span{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--ink)}
+  .thumb .ov svg{width:16px;height:16px}
+  .thumb .tag{position:absolute;right:6px;bottom:6px;font:500 11px var(--mono);background:rgba(13,17,23,.8);color:#fff;padding:2px 6px;border-radius:4px}
+  .meta .top{font-size:12.5px;color:var(--ink-3);display:flex;gap:8px;flex-wrap:wrap}
+  .meta h3{font-family:var(--sans);font-weight:500;font-size:20px;letter-spacing:-.01em;margin:4px 0 6px;line-height:1.3}
+  .meta h3 button,.meta h3 a{all:unset;cursor:pointer}
+  .meta h3 button:hover,.meta h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .meta p{margin:0;color:var(--ink-2);font-size:15px;max-width:540px}
+  .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+  .metric{font:500 12.5px var(--sans);color:var(--ok);background:var(--ok-wash);border-radius:6px;padding:4px 8px}
+  .metric.alt{color:var(--accent);background:var(--accent-wash)}
+  .metric.plain{color:var(--ink-2);background:var(--wash)}
+
+  .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:8px}
+  .mini div{padding:16px 0;border-bottom:1px solid var(--line)}
+  .mini h4{margin:0 0 3px;font-size:15.5px;font-weight:600}
+  .mini p{margin:0;font-size:14px;color:var(--ink-2)}
+  .mini code{font:500 12px var(--mono);color:var(--ink-3)}
+
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:24px 0;border-top:1px solid var(--line)}
+  .tl .when{font-size:14px;color:var(--ink-3);padding-top:3px}
+  .tl h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .tl .org{color:var(--ink-2);margin:2px 0 10px;font-size:15px}
+  .tl ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px}
+  .tl ul li{display:list-item;padding:0;border:0;margin-bottom:4px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:24px}
+  .card .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .card h3{font-size:18px;font-weight:600;margin:8px 0 6px;line-height:1.35}
+  .card p{margin:0 0 8px;color:var(--ink-2);font-size:14.5px}
+  .card .cite{font-size:14px;color:var(--ink-2)}
+  .card a.textlink{color:var(--accent);text-decoration:none;font-size:14px}
+  .card a.textlink:hover{text-decoration:underline}
+  .card ul{margin:4px 0 0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+  .card ul li{margin-bottom:5px}
+
+  .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .caps .card h3{font-size:16.5px;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chips span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink-2);background:var(--paper)}
+
+  .contact{margin-top:80px;border-top:1px solid var(--line);padding:56px 0 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+  .contact h2{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1.1;margin:0 0 12px;letter-spacing:-.015em}
+  .contact p{color:var(--ink-2);margin:0}
+  .contact .addr{font:500 15px var(--mono);color:var(--ink);margin-top:14px;display:block}
+  .contact .cta{justify-content:flex-end}
+  footer{padding:24px 0 44px;font-size:13px;color:var(--ink-3)}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+
+  dialog{border:0;padding:0;border-radius:14px;width:min(1060px,94vw);max-height:94vh;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(13,17,23,.62);backdrop-filter:blur(3px)}
+  .player{position:relative;background:#0d1117;aspect-ratio:16/9}
+  .player video,.player img{width:100%;height:100%;display:block;object-fit:contain}
+  .player [hidden]{display:none!important}
+  .pmsg{position:absolute;inset:0;display:grid;place-items:center;color:#e6edf3;font:500 15px var(--sans);pointer-events:none;text-align:center;padding:20px}
+  .dbody{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;padding:24px 28px 24px}
+  .dbody .top{font-size:12.5px;color:var(--ink-3)}
+  .dbody h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:4px 0 10px}
+  .dbody p{margin:0;color:var(--ink-2)}
+  .dbody .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+  .dbody ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+  .dbody li{margin-bottom:6px}
+  .dbody .stack{margin-top:14px;font:500 12.5px var(--mono);color:var(--ink-3)}
+  .dbody .metric{display:inline-block;margin-top:14px}
+  .dbar{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:14px 28px}
+  .dbar .disc{font-size:12.5px;color:var(--ink-3)}
+  .close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;z-index:2}
+  .close svg{width:18px;height:18px}
+
+  @media (max-width:860px){
+    nav.main{display:none}
+    .brand .nm small{display:none}
+    .stats{grid-template-columns:repeat(2,1fr);gap:22px 0}
+    .shead{flex-direction:column;align-items:flex-start}
+    .row{grid-template-columns:120px 1fr;gap:16px}
+    .side{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+    .mini,.two,.contact{grid-template-columns:1fr}
+    .caps{grid-template-columns:1fr 1fr}
+    .tl li{grid-template-columns:1fr;gap:6px}
+    .contact .cta{justify-content:flex-start}
+    .dbody{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){header.top .btn.dark{display:none}.caps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.side{grid-column:1}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Muhammad Shams Shabbir, home">
+      <span class="mark">MS</span>
+      <span class="nm">Muhammad Shams Shabbir<small>Robotics · Computer Vision · Control</small></span>
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#capabilities">Capabilities</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn dark" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Robotics &amp; Computer Vision Engineer</p>
+    <h1>Vision and control systems that robots rely on in production.</h1>
+    <p class="lede">I am a mechatronics and control engineer working on industrial robot perception: RGB-D pose estimation, machine-vision inspection and PLC-integrated automation cells. My systems run on factory lines in South Korea and handle thousands of parts every day.</p>
+    <div class="facts">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>South Korea</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>BSc Mechatronics &amp; Control Engineering, UET Lahore</span>
+    </div>
+    <div class="cta">
+      <a class="btn dark" href="#work">View selected work</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="At a glance">
+    <div><strong>8</strong><span>Systems running in industrial production</span></div>
+    <div><strong>4,500+</strong><span>Parts inspected per day by systems I deployed</span></div>
+    <div><strong>100%</strong><span>Accuracy to date on tracked production deployments</span></div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="shead">
+      <h2>Selected work.</h2>
+      <div class="seg" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="prod" aria-pressed="false">Production</button>
+        <button type="button" data-f="res" aria-pressed="false">Research &amp; thesis</button>
+      </div>
+    </div>
+    <p class="sub">Industrial projects are shown as explainers on synthetic imagery, so each method is visible while client data stays confidential. Research projects use real footage.</p>
+    <div id="groups"></div>
+
+    <div class="group-label" style="margin-top:34px"><b>Earlier engineering work</b> · coursework and independent projects</div>
+    <div class="mini">
+      <div><h4>2-DoF RR manipulator: trajectory tracking</h4><p>Trajectory generation, inverse kinematics and inverse-dynamics control along a circular path, with tracking-error analysis. <code>MATLAB</code></p></div>
+      <div><h4>Linear solenoid actuator modelling</h4><p>Coupled electrical–mechanical model derived analytically, then simulated and analysed. <code>MATLAB · Simulink</code></p></div>
+      <div><h4>Real-time lane detection</h4><p>Canny edges, region-of-interest masking and Hough transform on live video. <code>Python · OpenCV</code></p></div>
+      <div><h4>MEMS directional microphone</h4><p>FEM modal analysis and design optimisation to place the first two modes at 2 kHz and 6 kHz. <code>Ansys APDL</code></p></div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="shead"><h2>Experience.</h2></div>
+    <p class="sub">From instrumentation and operations into robot perception and automation.</p>
+    <ul class="tl">
+      <li>
+        <div class="when">Sep 2025 – Present<br>South Korea</div>
+        <div>
+          <h3>Robotics &amp; Computer Vision Engineer</h3>
+          <div class="org">Industrial automation and robot vision</div>
+          <ul>
+            <li>Designed and deployed vision and control systems for robotic assembly and inspection lines: printer assembly, PCB screwdriving, automotive connectors and engine cylinder blocks.</li>
+            <li>Built RGB-D tilt estimation that corrects the robot's tool pose on about 1,500 products a day, with 100% accuracy to date.</li>
+            <li>Developed Modbus TCP control software and line-PLC integration for a vision-inspection cell running about 1,000 parts a day.</li>
+            <li>Applied FastSAM, YOLO and ResNet34 features to ROI selection, part identification and cable pick-point planning.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">Oct 2024 – Aug 2025<br>Punjab, Pakistan</div>
+        <div>
+          <h3>Assistant Manager</h3>
+          <div class="org">OPUS Inspection (Sweden) · Vehicle Inspection System Punjab (VICS), a public–private programme with the Government of Punjab</div>
+          <ul>
+            <li>Managed vehicle inspection and fitness-certificate issuance across two districts.</li>
+            <li>Responsible for the inspection machines, including calibration and maintenance, and for day-to-day operations and inspection staff.</li>
+            <li>Worked closely with government offices and the city's law-enforcement agencies to enforce vehicle-fitness regulations, and handled coordination with the public.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">2022 – 2023<br>Pakistan</div>
+        <div>
+          <h3>Engineering internships</h3>
+          <div class="org">Descon Engineering (instrumentation, 2023) · Pak-Arab Refinery, PARCO (2022)</div>
+          <ul>
+            <li>Calibrated industrial pressure, flow, level and temperature instruments, and studied process control loops and refinery PLC systems.</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block" id="research">
+    <div class="shead"><h2>Research &amp; education.</h2></div>
+    <p class="sub">Research interests: robot perception and manipulation, RGB-D vision and 3D pose estimation, vision-guided control, machine vision for inspection and assembly.</p>
+    <div class="two">
+      <div class="card">
+        <span class="k">Publication</span>
+        <h3>Stepper-based Precise Paper Cutting Machine with PLC and HMI</h3>
+        <p class="cite">M. Z. Ur Rahman, <b>M. S. Shabbir</b>, M. Hassan, M. U. Hassan, H. Ahmad and A. Waleed. 2024 Horizons of Information Technology and Engineering (HITE), IEEE, Lahore, pp. 1–7. Presented at the conference.</p>
+        <a class="textlink" href="https://doi.org/10.1109/HITE63532.2024.10777152">doi:10.1109/HITE63532.2024.10777152 ↗</a>
+      </div>
+      <div class="card">
+        <span class="k">Education</span>
+        <h3>BSc Mechatronics and Control Engineering</h3>
+        <p>University of Engineering and Technology (UET), Lahore · 2020 – 2024 · CGPA 3.42 / 4.00</p>
+        <p>Focus on robotics, control systems and instrumentation. Thesis, supervised by Dr. Muhammad Zia Ur Rahman: autonomous precision paper-cutting machine with PLC and HMI.</p>
+      </div>
+      <div class="card">
+        <span class="k">Professional training · PITAC, Lahore</span>
+        <h3>Industrial Automation: PLC &amp; HMI</h3>
+        <p style="margin-bottom:4px">Jul – Aug 2023</p>
+        <ul>
+          <li>PLC programming for industrial automation problems</li>
+          <li>High-speed pulse output and stepper-motor control</li>
+          <li>Analog parameter control, and PLC control for robotics applications</li>
+        </ul>
+        <h3 style="margin-top:18px">Instrumentation &amp; Process Control</h3>
+        <p style="margin-bottom:4px">Aug – Sep 2023</p>
+        <ul>
+          <li>Calibration of industrial temperature (RTD, thermocouple), pressure, level and flow sensors</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Honours &amp; language</span>
+        <ul>
+          <li>Thesis funded by the Pakistan Engineering Council.</li>
+          <li>Presenter, IEEE HITE 2024 conference.</li>
+          <li>Runner-up, Zindagi Prize (thesis presented as a business pitch).</li>
+          <li>English: IELTS overall band 7.0.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="capabilities">
+    <div class="shead"><h2>Capabilities.</h2></div>
+    <p class="sub">What I bring to a robotics or vision team.</p>
+    <div class="caps">
+      <div class="card"><span class="k">Perception</span><h3>Computer vision &amp; ML</h3><div class="chips"><span>OpenCV</span><span>YOLO</span><span>FastSAM</span><span>ResNet features</span><span>Segmentation</span><span>Inspection</span></div></div>
+      <div class="card"><span class="k">Geometry</span><h3>3D vision &amp; calibration</h3><div class="chips"><span>RGB-D</span><span>Pose estimation</span><span>Camera intrinsics</span><span>Hand–eye / homography</span><span>Outlier rejection</span></div></div>
+      <div class="card"><span class="k">Manipulation</span><h3>Robotics</h3><div class="chips"><span>Vision-guided pick &amp; place</span><span>Kinematics &amp; dynamics</span><span>Trajectory generation</span><span>Cobots</span><span>Pneumatics</span></div></div>
+      <div class="card"><span class="k">Control</span><h3>Industrial automation</h3><div class="chips"><span>PLC</span><span>HMI</span><span>Modbus TCP</span><span>Industrial I/O</span><span>Motion control</span><span>Instrumentation</span></div></div>
+    </div>
+    <p class="sub" style="margin-top:18px">Tools: Python, MATLAB/Simulink, SOLIDWORKS, Ansys APDL, Arduino/PIC microcontrollers.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>I'm open to research and engineering roles in robot perception, vision-guided manipulation and industrial automation. References are available on request.</p>
+      <span class="addr">muhammadshamsshabbir@gmail.com</span>
+    </div>
+    <div class="cta">
+      <button class="btn" id="copyMail" type="button">Copy email</button>
+      <a class="btn dark" href="mailto:muhammadshamsshabbir@gmail.com">Send an email</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© Muhammad Shams Shabbir</span><span>Explainer imagery is synthetic; methods and production figures are real. Research footage is original.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="close" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="player" id="player"><video id="dVideo" controls playsinline preload="metadata"></video><img id="dImg" alt="" hidden><div class="pmsg" id="pmsg"></div></div>
+  <div class="dbody">
+    <div>
+      <span class="top" id="dTop"></span>
+      <h3 id="dTitle"></h3>
+      <p id="dDesc"></p>
+      <span class="metric" id="dMetric"></span>
+      <div class="stack" id="dStack"></div>
+    </div>
+    <div><div class="k">What I did</div><ul id="dPoints"></ul></div>
+  </div>
+  <div class="dbar">
+    <span class="disc" id="dDisc"></span>
+    <span style="display:flex;gap:8px"><button class="btn" id="dPrev" type="button">← Previous</button><button class="btn" id="dNext" type="button">Next →</button></span>
+  </div>
+</dialog>
+
+<script>
+const POSTER = new Proxy({}, {get:(_, k) => `media/${k}.jpg`});
+const FULL = {cyl:'media/cyl_full.jpg', pcb:'media/pcb_full.jpg'};
+
+const P = [
+  {id:'cylinder', poster:'cyl', full:'cyl', grp:'prod', area:'Automation · PLC integration', when:'Sep 2026 – Present', kind:'Case study', metric:'1,000 parts/day · 100% to date',
+   title:'Vision inspection cell control & line-PLC integration',
+   q:'Engine cylinder blocks: doors, cleaning and robot hand-offs that never stall the line.',
+   desc:'Python control software for an automated vision-inspection cell for engine cylinder blocks, coordinating two digital I/O controllers and a third-party production-line PLC.',
+   pts:['Cell control over Modbus TCP: vision-box door, product-presence detection, air-shower cleaning before imaging','Command exchange with the line PLC that drives a planar robot loading and unloading parts','Independent connections with retry logic and automatic reconnection for continuous operation','Deployed on a live line: about 1,000 parts/day, 100% accuracy in cell control and PLC communication to date'],
+   stack:'Python · Modbus TCP · Digital I/O · PLC integration'},
+  {id:'tilt', grp:'prod', area:'3D vision · Robot pose', when:'Feb – Aug 2026', kind:'Explainer', dur:'1:08', metric:'1,500 products/day · 100% to date',
+   title:'RGB-D surface tilt estimation for robot tool pose adjustment',
+   q:'Measuring a surface’s angle from depth data full of holes, so the screwdriver meets it square-on.',
+   desc:'A local depth-filtering pipeline for noisy RGB-D data on dark and reflective surfaces. It estimates frontal and lateral tilt and corrects the end-effector pose in a printer assembly line.',
+   pts:['Odd-size ROIs around surface anchor points, with mean/σ outlier rejection','4-way symmetric sampling removes slope bias inside each ROI','Back-projection to 3D with calibrated intrinsics','Frontal and lateral tilt from paired anchors; deployed at about 1,500 products/day, 100% accurate to date'],
+   stack:'Python · NumPy · OpenCV · RGB-D camera', synthetic:true},
+  {id:'screw', grp:'prod', area:'Robotics · Cell design', kind:'Interactive', url:'https://shams888.github.io/Screw_Driving_Robot/', metric:'Interactive 3D',
+   title:'Two-station cobot screwing cell',
+   q:'The full printer-screwing cell in 3D: two cobots, depth-based tilt compensation and takt timing.'},
+  {id:'pcb', poster:'pcb', full:'pcb', grp:'prod', area:'Machine vision · Screwdriving', when:'Jan – Feb 2026', kind:'Case study', metric:'2,000 products/day',
+   title:'PCB misalignment detection for robotic screwdriving',
+   q:'Catching a tilted or shifted PCB before the robot tries to drive a screw into it.',
+   desc:'A vision module that measures the position and tilt of a PCB relative to its metal bracket before robotic screwdriving, so misplaced boards are caught before tightening fails.',
+   pts:['Slot-edge and screw-hole extraction with CLAHE, morphology, contour filtering and colour segmentation','Rotated bounding boxes and perpendicular-line correction to measure PCB tilt','Angle and top/bottom distances quantify misalignment against the bracket','Deployed in production at about 2,000 products/day, preventing failed screwing operations'],
+   stack:'Python · OpenCV', synthetic:true},
+  {id:'connector', grp:'prod', area:'Machine vision · Calibration', when:'Oct – Dec 2025', kind:'Explainer', dur:'0:58', metric:'5/5 recalibration flags confirmed',
+   title:'Automotive connector tilt & shift inspection',
+   q:'A daily quality gate that catches robot-calibration drift before it breaks downstream inspection.',
+   desc:'Runs on a master sample with known anomalies before each of three daily shifts and flags robot-calibration faults before they affect downstream quality-inspection models.',
+   pts:['Template matching locates the connector anywhere in the frame','Blur, threshold and morphology isolate the pins','Tilt and x/z shift measured from key pin centres','100% accuracy to date: all 5 flags raised were confirmed calibration faults'],
+   stack:'Python · OpenCV · NumPy', synthetic:true},
+  {id:'fastsam', grp:'prod', area:'Machine vision · Deep learning', kind:'Explainer', dur:'0:52', metric:'In production',
+   title:'Template-guided ROI selection with FastSAM',
+   q:'Finding the inspection region in any frame from a single reference patch, with no training.',
+   desc:'FastSAM proposes every object mask; area gating, ResNet34 similarity to a template and a weighted score select the inspection region.',
+   pts:['Zero-shot segmentation of the full image','Area-ratio gate removes background and fragments','Cosine similarity to a single template patch','Weighted score of similarity, area and centrality'],
+   stack:'PyTorch · FastSAM · ResNet34 · OpenCV', synthetic:true},
+  {id:'ids', grp:'prod', area:'Machine vision · Deep learning', kind:'Explainer', dur:'0:53', metric:'In production',
+   title:'Reference-guided ID assignment for YOLO detections',
+   q:'Giving unordered detections the same fixed IDs in every frame.',
+   desc:'Spatial gating, appearance similarity and sequential one-to-one assignment turn YOLO boxes into stable, named parts.',
+   pts:['Distance gate around each reference box','ResNet34 similarity to reference patches','Thresholding: no forced matches','Claimed detections cannot be reused'],
+   stack:'PyTorch · YOLO · ResNet34 · OpenCV', synthetic:true},
+  {id:'cable', grp:'prod', area:'Machine vision · Grasp planning', kind:'Interactive', url:'https://shams888.github.io/cable_pickup/pipeline_explorer.html', metric:'Interactive explorer',
+   title:'Cable pick-point pipeline explorer',
+   q:'YOLO segmentation, OpenCV recovery of missed cables and one pick point per cable, step by step.'},
+  {id:'pyramid', grp:'res', area:'Robotics · Manipulation', when:'Sep – Oct 2025', kind:'Real demo', dur:'1:24', metric:'xArm 6 Lite', mclass:'plain',
+   title:'Vision-guided block stacking with a 6-DoF arm',
+   q:'Building multi-layer pyramids from a single side-mounted 2D camera.',
+   desc:'A low-cost, autonomous pick-and-place system on a uFactory xArm 6 Lite, combining YOLO detection, homography calibration with Z-height compensation and planned stacking sequences.',
+   pts:['YOLO detects cube centres and colours','Homography maps pixels to robot TCP coordinates','Z-height compensation for stacked layers','Full grasp, place and multi-layer stacking sequence'],
+   stack:'Python · YOLO · OpenCV · uFactory xArm 6 Lite'},
+  {id:'cutter', grp:'res', area:'Automation · Thesis', when:'May 2023 – Jun 2024', kind:'Real demo', dur:'1:51', metric:'PEC-funded thesis', mclass:'alt',
+   title:'Autonomous precision paper-cutting machine',
+   q:'From industry visits to a PLC- and HMI-controlled machine that cuts any length on demand.',
+   desc:'An Industry 4.0-inspired undergraduate thesis funded by the Pakistan Engineering Council, built after studying the limitations of machines used by local paper industries. It led to the IEEE HITE 2024 paper.',
+   pts:['Machine structure design and PLC ladder programming','Scaled stepper control: 3 speed modes, 4 preset lengths, custom length','IR monitoring of paper and blade, with emergency shutdown','Weintek HMI for monitoring and control'],
+   stack:'PLC (ladder) · Weintek HMI · Stepper control · IR sensors'},
+  {id:'climber', grp:'res', area:'Robotics · Pneumatics', kind:'Real demo', dur:'0:50', metric:'Prototype', mclass:'plain',
+   title:'Pneumatic wall-climbing robot',
+   q:'Climbing a vertical glass wall using only suction and air.',
+   desc:'A suction-cup climber with a pneumatic circuit and directional-valve sequence that produce an inchworm gait, always keeping one grip on the wall.',
+   pts:['Pneumatic circuit and valve-sequence design','Suction-cup adhesion on vertical surfaces','Cylinder-based linear actuation','Built and tested as a working prototype'],
+   stack:'Pneumatics · Vacuum grippers · Sequential control'}
+];
+
+const $ = s => document.querySelector(s);
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const posterOf = p => POSTER[p.poster || p.id];
+
+function rowHTML(p){
+  const ext = !!p.url;
+  const icon = ext ? ARROW : (p.full ? EYE : PLAY);
+  const tag = ext ? 'Live' : (p.dur || 'Case');
+  const inner = `<img src="${posterOf(p)}" alt=""><span class="ov"><span>${icon}</span></span><span class="tag">${tag}</span>`;
+  const thumb = ext ? `<a class="thumb" href="${p.url}" target="_blank" rel="noopener" aria-label="Open ${p.title} (new tab)">${inner}</a>`
+                    : `<button class="thumb" data-open="${p.id}" aria-label="View ${p.title}">${inner}</button>`;
+  const title = ext ? `<a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>` : `<button data-open="${p.id}">${p.title}</button>`;
+  const go = ext ? `<a class="btn" href="${p.url}" target="_blank" rel="noopener">Open ${ARROW}</a>`
+                 : `<button class="btn" data-open="${p.id}">${p.full ? 'Read' : 'Watch'} ${ARROW}</button>`;
+  return `<li class="row">
+    <div>${thumb}</div>
+    <div class="meta"><div class="top"><span>${p.area}</span>${p.when ? `<span>· ${p.when}</span>` : ''}<span>· ${p.kind}</span></div><h3>${title}</h3><p>${p.q}</p></div>
+    <div class="side"><span class="metric ${p.mclass||''}">${p.metric}</span>${go}</div>
+  </li>`;
+}
+let filter = 'all';
+function render(){
+  const G = [['prod','In production','deployed on industrial lines'],['res','Research &amp; thesis','university and lab work, real footage']];
+  $('#groups').innerHTML = G.filter(([g]) => filter === 'all' || filter === g).map(([g,label,sub]) =>
+    `<div class="group-label"><b>${label}</b> · ${sub}</div><ul class="list">${P.filter(p => p.grp === g).map(rowHTML).join('')}</ul>`).join('');
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  filter = b.dataset.f; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+}));
+render();
+
+// --- viewer
+const V = P.filter(p => !p.url);
+const dlg = $('#dlg'), vid = $('#dVideo'), img = $('#dImg'), msg = $('#pmsg');
+let want = null, cur = 0;
+function loadVideo(id){
+  want = id; msg.textContent = '';
+  vid.onerror = () => { if (want === id) msg.textContent = 'This video could not be loaded. Please refresh the page and try again.'; };
+  vid.src = `media/${id}.mp4`; vid.play().catch(() => {});
+}
+function open(id, fromHash){
+  const i = V.findIndex(p => p.id === id); if (i < 0) return;
+  cur = i; const p = V[i];
+  $('#dTop').textContent = [p.area, p.when, p.kind].filter(Boolean).join(' · ');
+  $('#dTitle').textContent = p.title; $('#dDesc').textContent = p.desc;
+  $('#dMetric').textContent = p.metric; $('#dMetric').className = 'metric ' + (p.mclass || '');
+  $('#dStack').textContent = p.stack;
+  $('#dPoints').innerHTML = p.pts.map(t => `<li>${t}</li>`).join('');
+  $('#dDisc').textContent = p.synthetic ? 'Imagery is synthetic to protect client data; the method and figures are real.' : 'Real footage of the working system.';
+  if (!dlg.open) dlg.showModal();
+  if (p.full) {
+    want = null; vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true; msg.textContent = '';
+    img.src = FULL[p.full]; img.hidden = false;
+  } else {
+    img.hidden = true; vid.hidden = false; vid.poster = posterOf(p); loadVideo(p.id);
+  }
+  if (!fromHash && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+}
+dlg.addEventListener('close', () => { want = null; msg.textContent = ''; vid.pause(); vid.removeAttribute('src'); vid.load();
+  if (V.some(p => '#' + p.id === location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('#dClose').onclick = () => dlg.close();
+$('#dNext').onclick = () => open(V[(cur + 1) % V.length].id);
+$('#dPrev').onclick = () => open(V[(cur - 1 + V.length) % V.length].id);
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(b.dataset.open); });
+function fromHash(){ const id = location.hash.slice(1); if (V.some(p => p.id === id)) open(id, true); }
+window.addEventListener('hashchange', fromHash); fromHash();
+
+$('#copyMail').onclick = async () => {
+  const t = $('#toast');
+  try { await navigator.clipboard.writeText('muhammadshamsshabbir@gmail.com'); t.textContent = 'Email address copied'; }
+  catch (e) { t.textContent = 'Copy failed: muhammadshamsshabbir@gmail.com'; }
+  t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200);
+};
+</script>
+
+</body>
+</html>
