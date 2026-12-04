@@ -126,6 +126,9 @@
   .player{position:relative;background:#0d1117;aspect-ratio:16/9}
   .player video,.player img{width:100%;height:100%;display:block;object-fit:contain}
   .player [hidden]{display:none!important}
+  .gsw{position:absolute;left:12px;bottom:12px;display:flex;gap:4px;background:rgba(13,17,23,.78);border-radius:8px;padding:3px}
+  .gsw button{border:0;background:none;color:#e6edf3;font:500 12.5px var(--sans);padding:6px 11px;border-radius:6px;cursor:pointer}
+  .gsw button[aria-pressed="true"]{background:#fff;color:var(--ink)}
   .pmsg{position:absolute;inset:0;display:grid;place-items:center;color:#e6edf3;font:500 15px var(--sans);pointer-events:none;text-align:center;padding:20px}
   .dbody{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;padding:24px 28px 24px}
   .dbody .top{font-size:12.5px;color:var(--ink-3)}
@@ -140,6 +143,7 @@
   .player.demo{aspect-ratio:auto;height:min(76vh,720px)}
   dialog.wide{width:min(1440px,96vw)}
   .dbody .dlink{margin-top:16px}
+  .dbody .dlink[hidden]{display:none}
   .dbar{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:14px 28px}
   .dbar .disc{font-size:12.5px;color:var(--ink-3)}
   .close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;z-index:2}
@@ -328,7 +332,7 @@
 
 <dialog id="dlg" aria-labelledby="dTitle">
   <button class="close" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <div class="player" id="player"><video id="dVideo" controls playsinline preload="metadata"></video><img id="dImg" alt="" hidden><iframe id="dFrame" title="Interactive demo" allow="fullscreen" hidden></iframe><div class="pmsg" id="pmsg"></div></div>
+  <div class="player" id="player"><video id="dVideo" controls playsinline preload="metadata"></video><img id="dImg" alt="" hidden><iframe id="dFrame" title="Interactive demo" allow="fullscreen" hidden></iframe><div class="gsw" id="dGal" role="group" aria-label="Choose image" hidden></div><div class="pmsg" id="pmsg"></div></div>
   <div class="dbody">
     <div>
       <span class="top" id="dTop"></span>
@@ -348,7 +352,7 @@
 
 <script>
 const POSTER = new Proxy({}, {get:(_, k) => `media/${k}.jpg`});
-const FULL = {pcb:'media/pcb_full.jpg'};
+const FULL = {pcb:[['Real output','media/pcb_real.jpg'],['Explainer','media/pcb_full.jpg']]};
 
 const P = [
   {id:'cylinder', type:'demo', poster:'cyl', demo:'https://shams888.github.io/kg60_controller-API/vision_box_system/demo/', grp:'prod', area:'Automation · PLC integration', when:'Sep 2026 – Present', kind:'Case study · Interactive 3D', metric:'1,000 parts/day',
@@ -361,18 +365,18 @@ const P = [
   {id:'tilt', type:'video', grp:'prod', area:'3D vision · Robot pose', when:'Feb – Aug 2026', kind:'Explainer', dur:'1:08', metric:'1,500 products/day',
    title:'RGB-D surface tilt estimation for robot tool pose adjustment',
    q:'Measuring a surface’s angle from depth data full of holes, so the screwdriver meets it square-on.',
-   desc:'A local depth-filtering pipeline for noisy RGB-D data on dark and reflective surfaces. It estimates frontal and lateral tilt and corrects the end-effector pose in a printer assembly line.',
-   pts:['Odd-size ROIs around surface anchor points, with mean/σ outlier rejection','4-way symmetric sampling removes slope bias inside each ROI','Back-projection to 3D with calibrated intrinsics','Frontal and lateral tilt from paired anchors; deployed at about 1,500 products/day, 100% accurate to date'],
+   desc:'A local depth-filtering pipeline for noisy RGB-D data on dark and reflective surfaces. It estimates frontal and lateral tilt, detects the screw holes and corrects the end-effector pose in a printer assembly line.', cell:'https://shams888.github.io/Screw_Driving_Robot/',
+   pts:['Odd-size ROIs around surface anchor points, with mean/σ outlier rejection','4-way symmetric sampling removes slope bias inside each ROI','Back-projection to 3D with calibrated intrinsics','Frontal and lateral tilt from paired anchors; deployed at about 1,500 products/day, 100% accurate to date','Screw-hole detection to guide the screwdriving robot'],
    stack:'Python · NumPy · OpenCV · RGB-D camera', synthetic:true},
-  {id:'screw', type:'demo', grp:'prod', area:'Robotics · Cell design', kind:'Interactive', url:'https://shams888.github.io/Screw_Driving_Robot/', metric:'Interactive 3D',
-   title:'Two-station cobot screwing cell',
-   q:'The full printer-screwing cell in 3D: two cobots, depth-based tilt compensation and takt timing.'},
-  {id:'pcb', type:'case', poster:'pcb', full:'pcb', grp:'prod', area:'Machine vision · Screwdriving', when:'Jan – Feb 2026', kind:'Case study', metric:'2,000 products/day',
+  {id:'screw', type:'demo', grp:'prod', area:'3D vision · Robot pose', when:'Feb – Aug 2026', kind:'Interactive', url:'https://shams888.github.io/Screw_Driving_Robot/', metric:'Interactive 3D',
+   title:'Printer screwing cell: RGB-D tilt estimation in 3D',
+   q:'The 3D cell for the RGB-D tilt estimation project: two cobots, depth-based tilt compensation and takt timing.'},
+  {id:'pcb', type:'case', poster:'pcb', full:'pcb', grp:'prod', area:'Machine vision · Screwdriving', when:'Jan – Feb 2026', kind:'Case study · Real output', metric:'2,000 products/day',
    title:'PCB misalignment detection for robotic screwdriving',
    q:'Catching a tilted or shifted PCB before the robot tries to drive a screw into it.',
    desc:'A vision module that measures the position and tilt of a PCB relative to its metal bracket before robotic screwdriving, so misplaced boards are caught before tightening fails.',
    pts:['Slot-edge and screw-hole extraction with CLAHE, morphology, contour filtering and colour segmentation','Rotated bounding boxes and perpendicular-line correction to measure PCB tilt','Angle and top/bottom distances quantify misalignment against the bracket','Deployed in production at about 2,000 products/day, preventing failed screwing operations'],
-   stack:'Python · OpenCV', synthetic:true},
+   stack:'Python · OpenCV', disc:'Real output is a frame from the production line; the explainer imagery is synthetic.'},
   {id:'connector', type:'video', grp:'prod', area:'Machine vision · Calibration', when:'Oct – Dec 2025', kind:'Explainer', dur:'0:58', metric:'5/5 flags confirmed',
    title:'Automotive connector tilt & shift inspection',
    q:'A daily quality gate that catches robot-calibration drift before it breaks downstream inspection.',
@@ -467,7 +471,7 @@ function loadVideo(id){
 }
 function open(id, fromHash){
   const i = V.findIndex(p => p.id === id); if (i < 0) return;
-  cur = i; const p = V[i];
+  cur = i; const p = V[i]; $('#dGal').hidden = true;
   $('#dTop').textContent = [p.area, p.when, p.kind].filter(Boolean).join(' · ');
   $('#dTitle').textContent = p.title; $('#dDesc').textContent = p.desc;
   $('#dMetric').textContent = p.metric; $('#dMetric').className = 'metric ' + (p.mclass || '');
@@ -479,15 +483,20 @@ function open(id, fromHash){
     want = null; vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true; img.hidden = true; msg.textContent = '';
     dlg.classList.add('wide'); $('#player').classList.add('demo');
     if (frame.getAttribute('src') !== p.demo) frame.src = p.demo;
-    frame.hidden = false; $('#dLink').href = p.demo; $('#dLink').hidden = false;
+    frame.hidden = false; $('#dLink').href = p.demo; $('#dLink').textContent = 'Open the demo full screen'; $('#dLink').hidden = false;
   } else if (p.full) {
     unloadFrame();
     want = null; vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true; msg.textContent = '';
-    img.src = FULL[p.full]; img.hidden = false;
+    const g = FULL[p.full], gal = $('#dGal');
+    const show = k => { img.src = g[k][1]; img.alt = p.title + ' (' + g[k][0].toLowerCase() + ')'; gal.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === k)); };
+    gal.innerHTML = g.map(([l], j) => `<button type="button" data-g="${j}">${l}</button>`).join('');
+    gal.onclick = e => { const b = e.target.closest('[data-g]'); if (b) show(+b.dataset.g); };
+    gal.hidden = g.length < 2; show(0); img.hidden = false;
   } else {
     unloadFrame();
     img.hidden = true; vid.hidden = false; vid.poster = posterOf(p); loadVideo(p.id);
   }
+  if (p.cell) { $('#dLink').href = p.cell; $('#dLink').textContent = 'Open the 3D cell demo'; $('#dLink').hidden = false; }
   if (!fromHash && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
 }
 dlg.addEventListener('close', () => { want = null; msg.textContent = ''; vid.pause(); vid.removeAttribute('src'); vid.load(); unloadFrame();
