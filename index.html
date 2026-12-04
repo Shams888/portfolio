@@ -77,7 +77,7 @@
   .meta h3 button:hover,.meta h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
   .meta p{margin:0;color:var(--ink-2);font-size:15px;max-width:540px}
   .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
-  .metric{font:500 12.5px var(--sans);color:var(--ok);background:var(--ok-wash);border-radius:6px;padding:4px 8px}
+  .metric{font:500 12.5px var(--sans);color:var(--ok);background:var(--ok-wash);border-radius:6px;padding:4px 8px;white-space:nowrap}
   .metric.alt{color:var(--accent);background:var(--accent-wash)}
   .metric.plain{color:var(--ink-2);background:var(--wash)}
 
@@ -209,7 +209,7 @@
         <button type="button" data-f="res" aria-pressed="false">Research &amp; thesis</button>
       </div>
     </div>
-    <p class="sub">Industrial projects are shown as explainers on synthetic imagery, so each method is visible while client data stays confidential. Research projects use real footage.</p>
+    <p class="sub">Most industrial projects are shown as explainers on synthetic imagery, so each method is visible while client data stays confidential. Research projects and the cylinder cell's CCTV are real footage.</p>
     <div id="groups"></div>
 
     <div class="group-label" style="margin-top:34px"><b>Earlier engineering work</b> · coursework and independent projects</div>
@@ -331,7 +331,7 @@
   </section>
 </main>
 
-<footer><div class="wrap"><span>© Muhammad Shams Shabbir</span><span>Explainer imagery is synthetic; methods and production figures are real. Research footage is original.</span></div></footer>
+<footer><div class="wrap"><span>© Muhammad Shams Shabbir</span><span>Explainer imagery is synthetic; methods, production figures and recorded footage are real.</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <dialog id="dlg" aria-labelledby="dTitle">
@@ -359,14 +359,14 @@ const POSTER = new Proxy({}, {get:(_, k) => `media/${k}.jpg`});
 const FULL = {pcb:'media/pcb_full.jpg'};
 
 const P = [
-  {id:'cylinder', poster:'cyl', demo:'https://shams888.github.io/kg60_controller-API/vision_box_system/demo/', grp:'prod', area:'Automation · PLC integration', when:'Sep 2026 – Present', kind:'Case study · Interactive 3D', metric:'1,000 parts/day · 100% to date',
+  {id:'cylinder', poster:'cyl', demo:'https://shams888.github.io/kg60_controller-API/vision_box_system/demo/', grp:'prod', area:'Automation · PLC integration', when:'Sep 2026 – Present', kind:'Case study · Interactive 3D', metric:'1,000 parts/day',
    title:'Vision inspection cell control & line-PLC integration',
    q:'Engine cylinder blocks: a sliding cover, a lift plate, an air shower and two gantry hand-offs, run from two Modbus I/O boards without stalling the line.',
    desc:'Python control software for an automated vision-inspection cell for engine cylinder blocks. It runs two KISAN KG60 Modbus TCP I/O boards: one drives the Vision Box (sliding top cover, bottom-plate lift, air shower and sensors), the other handshakes with the line PLC that runs the loading and unloading gantries. The demo above is a 3D model of the cell, synced to real CCTV footage, with every KG60 signal shown live.',
    pts:['Two-stage inspection: 8 side and 2 top cameras with the cover closed, then 2 bottom cameras while the unloading gantry holds the block and the plate lowers away','Vision Box control over Modbus TCP: top cover sliding on one pneumatic cylinder, bottom plate on one centre cylinder, air shower on the cover, product and position sensors','Request/answer handshake with the line PLC for the loading and unloading gantries (input request, first stage done, remove request, NG), with watchdogs','Independent connections per board with retry logic and automatic reconnection for continuous operation','Deployed on a live line: about 1,000 parts/day, 100% accuracy in cell control and PLC communication to date'],
    stack:'Python · Modbus TCP · KISAN KG60 I/O · PLC handshake · three.js demo',
    disc:'Interactive 3D model synced to real CCTV footage of the cell. Signal timing is reconstructed from the configured cycle, not a recorded log.'},
-  {id:'tilt', grp:'prod', area:'3D vision · Robot pose', when:'Feb – Aug 2026', kind:'Explainer', dur:'1:08', metric:'1,500 products/day · 100% to date',
+  {id:'tilt', grp:'prod', area:'3D vision · Robot pose', when:'Feb – Aug 2026', kind:'Explainer', dur:'1:08', metric:'1,500 products/day',
    title:'RGB-D surface tilt estimation for robot tool pose adjustment',
    q:'Measuring a surface’s angle from depth data full of holes, so the screwdriver meets it square-on.',
    desc:'A local depth-filtering pipeline for noisy RGB-D data on dark and reflective surfaces. It estimates frontal and lateral tilt and corrects the end-effector pose in a printer assembly line.',
@@ -381,7 +381,7 @@ const P = [
    desc:'A vision module that measures the position and tilt of a PCB relative to its metal bracket before robotic screwdriving, so misplaced boards are caught before tightening fails.',
    pts:['Slot-edge and screw-hole extraction with CLAHE, morphology, contour filtering and colour segmentation','Rotated bounding boxes and perpendicular-line correction to measure PCB tilt','Angle and top/bottom distances quantify misalignment against the bracket','Deployed in production at about 2,000 products/day, preventing failed screwing operations'],
    stack:'Python · OpenCV', synthetic:true},
-  {id:'connector', grp:'prod', area:'Machine vision · Calibration', when:'Oct – Dec 2025', kind:'Explainer', dur:'0:58', metric:'5/5 recalibration flags confirmed',
+  {id:'connector', grp:'prod', area:'Machine vision · Calibration', when:'Oct – Dec 2025', kind:'Explainer', dur:'0:58', metric:'5/5 flags confirmed',
    title:'Automotive connector tilt & shift inspection',
    q:'A daily quality gate that catches robot-calibration drift before it breaks downstream inspection.',
    desc:'Runs on a master sample with known anomalies before each of three daily shifts and flags robot-calibration faults before they affect downstream quality-inspection models.',
