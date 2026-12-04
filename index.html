@@ -54,7 +54,7 @@
   .shead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:6px}
   .shead h2{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.015em;margin:0;line-height:1.1}
   .sub{color:var(--ink-2);margin:10px 0 26px;max-width:720px}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;background:#fff;padding:3px}
+  .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;background:#fff;padding:3px}
   .seg button{border:0;background:none;font:500 13.5px var(--sans);color:var(--ink-2);padding:7px 13px;border-radius:6px;cursor:pointer}
   .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 
@@ -205,8 +205,10 @@
       <h2>Selected work.</h2>
       <div class="seg" role="group" aria-label="Filter projects">
         <button type="button" data-f="all" aria-pressed="true">All</button>
-        <button type="button" data-f="prod" aria-pressed="false">Production</button>
-        <button type="button" data-f="res" aria-pressed="false">Research &amp; thesis</button>
+        <button type="button" data-f="demo" aria-pressed="false">3D demos</button>
+        <button type="button" data-f="video" aria-pressed="false">Videos</button>
+        <button type="button" data-f="explorer" aria-pressed="false">Explorer</button>
+        <button type="button" data-f="case" aria-pressed="false">Case study</button>
       </div>
     </div>
     <p class="sub">Most industrial projects are shown as explainers on synthetic imagery, so each method is visible while client data stays confidential. Research projects and the cylinder cell's CCTV are real footage.</p>
@@ -247,16 +249,6 @@
             <li>Managed vehicle inspection and fitness-certificate issuance across two districts.</li>
             <li>Responsible for the inspection machines, including calibration and maintenance, and for day-to-day operations and inspection staff.</li>
             <li>Worked closely with government offices and the city's law-enforcement agencies to enforce vehicle-fitness regulations, and handled coordination with the public.</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <div class="when">2022 – 2023<br>Pakistan</div>
-        <div>
-          <h3>Engineering internships</h3>
-          <div class="org">Descon Engineering (instrumentation, 2023) · Pak-Arab Refinery, PARCO (2022)</div>
-          <ul>
-            <li>Calibrated industrial pressure, flow, level and temperature instruments, and studied process control loops and refinery PLC systems.</li>
           </ul>
         </div>
       </li>
@@ -359,62 +351,62 @@ const POSTER = new Proxy({}, {get:(_, k) => `media/${k}.jpg`});
 const FULL = {pcb:'media/pcb_full.jpg'};
 
 const P = [
-  {id:'cylinder', poster:'cyl', demo:'https://shams888.github.io/kg60_controller-API/vision_box_system/demo/', grp:'prod', area:'Automation · PLC integration', when:'Sep 2026 – Present', kind:'Case study · Interactive 3D', metric:'1,000 parts/day',
+  {id:'cylinder', type:'demo', poster:'cyl', demo:'https://shams888.github.io/kg60_controller-API/vision_box_system/demo/', grp:'prod', area:'Automation · PLC integration', when:'Sep 2026 – Present', kind:'Case study · Interactive 3D', metric:'1,000 parts/day',
    title:'Vision inspection cell control & line-PLC integration',
    q:'Engine cylinder blocks: a sliding cover, a lift plate, an air shower and two gantry hand-offs, run from two Modbus I/O boards without stalling the line.',
    desc:'Python control software for an automated vision-inspection cell for engine cylinder blocks. It runs two KISAN KG60 Modbus TCP I/O boards: one drives the Vision Box (sliding top cover, bottom-plate lift, air shower and sensors), the other handshakes with the line PLC that runs the loading and unloading gantries. The demo above is a 3D model of the cell, synced to real CCTV footage, with every KG60 signal shown live.',
    pts:['Two-stage inspection: 8 side and 2 top cameras with the cover closed, then 2 bottom cameras while the unloading gantry holds the block and the plate lowers away','Vision Box control over Modbus TCP: top cover sliding on one pneumatic cylinder, bottom plate on one centre cylinder, air shower on the cover, product and position sensors','Request/answer handshake with the line PLC for the loading and unloading gantries (input request, first stage done, remove request, NG), with watchdogs','Independent connections per board with retry logic and automatic reconnection for continuous operation','Deployed on a live line: about 1,000 parts/day, 100% accuracy in cell control and PLC communication to date'],
    stack:'Python · Modbus TCP · KISAN KG60 I/O · PLC handshake · three.js demo',
    disc:'Interactive 3D model synced to real CCTV footage of the cell. Signal timing is reconstructed from the configured cycle, not a recorded log.'},
-  {id:'tilt', grp:'prod', area:'3D vision · Robot pose', when:'Feb – Aug 2026', kind:'Explainer', dur:'1:08', metric:'1,500 products/day',
+  {id:'tilt', type:'video', grp:'prod', area:'3D vision · Robot pose', when:'Feb – Aug 2026', kind:'Explainer', dur:'1:08', metric:'1,500 products/day',
    title:'RGB-D surface tilt estimation for robot tool pose adjustment',
    q:'Measuring a surface’s angle from depth data full of holes, so the screwdriver meets it square-on.',
    desc:'A local depth-filtering pipeline for noisy RGB-D data on dark and reflective surfaces. It estimates frontal and lateral tilt and corrects the end-effector pose in a printer assembly line.',
    pts:['Odd-size ROIs around surface anchor points, with mean/σ outlier rejection','4-way symmetric sampling removes slope bias inside each ROI','Back-projection to 3D with calibrated intrinsics','Frontal and lateral tilt from paired anchors; deployed at about 1,500 products/day, 100% accurate to date'],
    stack:'Python · NumPy · OpenCV · RGB-D camera', synthetic:true},
-  {id:'screw', grp:'prod', area:'Robotics · Cell design', kind:'Interactive', url:'https://shams888.github.io/Screw_Driving_Robot/', metric:'Interactive 3D',
+  {id:'screw', type:'demo', grp:'prod', area:'Robotics · Cell design', kind:'Interactive', url:'https://shams888.github.io/Screw_Driving_Robot/', metric:'Interactive 3D',
    title:'Two-station cobot screwing cell',
    q:'The full printer-screwing cell in 3D: two cobots, depth-based tilt compensation and takt timing.'},
-  {id:'pcb', poster:'pcb', full:'pcb', grp:'prod', area:'Machine vision · Screwdriving', when:'Jan – Feb 2026', kind:'Case study', metric:'2,000 products/day',
+  {id:'pcb', type:'case', poster:'pcb', full:'pcb', grp:'prod', area:'Machine vision · Screwdriving', when:'Jan – Feb 2026', kind:'Case study', metric:'2,000 products/day',
    title:'PCB misalignment detection for robotic screwdriving',
    q:'Catching a tilted or shifted PCB before the robot tries to drive a screw into it.',
    desc:'A vision module that measures the position and tilt of a PCB relative to its metal bracket before robotic screwdriving, so misplaced boards are caught before tightening fails.',
    pts:['Slot-edge and screw-hole extraction with CLAHE, morphology, contour filtering and colour segmentation','Rotated bounding boxes and perpendicular-line correction to measure PCB tilt','Angle and top/bottom distances quantify misalignment against the bracket','Deployed in production at about 2,000 products/day, preventing failed screwing operations'],
    stack:'Python · OpenCV', synthetic:true},
-  {id:'connector', grp:'prod', area:'Machine vision · Calibration', when:'Oct – Dec 2025', kind:'Explainer', dur:'0:58', metric:'5/5 flags confirmed',
+  {id:'connector', type:'video', grp:'prod', area:'Machine vision · Calibration', when:'Oct – Dec 2025', kind:'Explainer', dur:'0:58', metric:'5/5 flags confirmed',
    title:'Automotive connector tilt & shift inspection',
    q:'A daily quality gate that catches robot-calibration drift before it breaks downstream inspection.',
    desc:'Runs on a master sample with known anomalies before each of three daily shifts and flags robot-calibration faults before they affect downstream quality-inspection models.',
    pts:['Template matching locates the connector anywhere in the frame','Blur, threshold and morphology isolate the pins','Tilt and x/z shift measured from key pin centres','100% accuracy to date: all 5 flags raised were confirmed calibration faults'],
    stack:'Python · OpenCV · NumPy', synthetic:true},
-  {id:'fastsam', grp:'prod', area:'Machine vision · Deep learning', kind:'Explainer', dur:'0:52', metric:'In production',
+  {id:'fastsam', type:'video', grp:'prod', area:'Machine vision · Deep learning', kind:'Explainer', dur:'0:52', metric:'In production',
    title:'Template-guided ROI selection with FastSAM',
    q:'Finding the inspection region in any frame from a single reference patch, with no training.',
    desc:'FastSAM proposes every object mask; area gating, ResNet34 similarity to a template and a weighted score select the inspection region.',
    pts:['Zero-shot segmentation of the full image','Area-ratio gate removes background and fragments','Cosine similarity to a single template patch','Weighted score of similarity, area and centrality'],
    stack:'PyTorch · FastSAM · ResNet34 · OpenCV', synthetic:true},
-  {id:'ids', grp:'prod', area:'Machine vision · Deep learning', kind:'Explainer', dur:'0:53', metric:'In production',
+  {id:'ids', type:'video', grp:'prod', area:'Machine vision · Deep learning', kind:'Explainer', dur:'0:53', metric:'In production',
    title:'Reference-guided ID assignment for YOLO detections',
    q:'Giving unordered detections the same fixed IDs in every frame.',
    desc:'Spatial gating, appearance similarity and sequential one-to-one assignment turn YOLO boxes into stable, named parts.',
    pts:['Distance gate around each reference box','ResNet34 similarity to reference patches','Thresholding: no forced matches','Claimed detections cannot be reused'],
    stack:'PyTorch · YOLO · ResNet34 · OpenCV', synthetic:true},
-  {id:'cable', grp:'prod', area:'Machine vision · Grasp planning', kind:'Interactive', url:'https://shams888.github.io/cable_pickup/pipeline_explorer.html', metric:'Interactive explorer',
+  {id:'cable', type:'explorer', grp:'prod', area:'Machine vision · Grasp planning', kind:'Interactive', url:'https://shams888.github.io/cable_pickup/pipeline_explorer.html', metric:'Interactive explorer',
    title:'Cable pick-point pipeline explorer',
    q:'YOLO segmentation, OpenCV recovery of missed cables and one pick point per cable, step by step.'},
-  {id:'pyramid', grp:'res', area:'Robotics · Manipulation', when:'Sep – Oct 2025', kind:'Real demo', dur:'1:24', metric:'xArm 6 Lite', mclass:'plain',
+  {id:'pyramid', type:'footage', grp:'res', area:'Robotics · Manipulation', when:'Sep – Oct 2025', kind:'Real demo', dur:'1:24', metric:'xArm 6 Lite', mclass:'plain',
    title:'Vision-guided block stacking with a 6-DoF arm',
    q:'Building multi-layer pyramids from a single side-mounted 2D camera.',
    desc:'A low-cost, autonomous pick-and-place system on a uFactory xArm 6 Lite, combining YOLO detection, homography calibration with Z-height compensation and planned stacking sequences.',
    pts:['YOLO detects cube centres and colours','Homography maps pixels to robot TCP coordinates','Z-height compensation for stacked layers','Full grasp, place and multi-layer stacking sequence'],
    stack:'Python · YOLO · OpenCV · uFactory xArm 6 Lite'},
-  {id:'cutter', grp:'res', area:'Automation · Thesis', when:'May 2023 – Jun 2024', kind:'Real demo', dur:'1:51', metric:'PEC-funded thesis', mclass:'alt',
+  {id:'cutter', type:'footage', grp:'res', area:'Automation · Thesis', when:'May 2023 – Jun 2024', kind:'Real demo', dur:'1:51', metric:'PEC-funded thesis', mclass:'alt',
    title:'Autonomous precision paper-cutting machine',
    q:'From industry visits to a PLC- and HMI-controlled machine that cuts any length on demand.',
    desc:'An Industry 4.0-inspired undergraduate thesis funded by the Pakistan Engineering Council, built after studying the limitations of machines used by local paper industries. It led to the IEEE HITE 2024 paper.',
    pts:['Machine structure design and PLC ladder programming','Scaled stepper control: 3 speed modes, 4 preset lengths, custom length','IR monitoring of paper and blade, with emergency shutdown','Weintek HMI for monitoring and control'],
    stack:'PLC (ladder) · Weintek HMI · Stepper control · IR sensors'},
-  {id:'climber', grp:'res', area:'Robotics · Pneumatics', kind:'Real demo', dur:'0:50', metric:'Prototype', mclass:'plain',
+  {id:'climber', type:'footage', grp:'res', area:'Robotics · Pneumatics', kind:'Real demo', dur:'0:50', metric:'Prototype', mclass:'plain',
    title:'Pneumatic wall-climbing robot',
    q:'Climbing a vertical glass wall using only suction and air.',
    desc:'A suction-cup climber with a pneumatic circuit and directional-valve sequence that produce an inchworm gait, always keeping one grip on the wall.',
@@ -440,15 +432,23 @@ function rowHTML(p){
                  : `<button class="btn" data-open="${p.id}">${p.demo ? 'Explore' : p.full ? 'Read' : 'Watch'} ${ARROW}</button>`;
   return `<li class="row">
     <div>${thumb}</div>
-    <div class="meta"><div class="top"><span>${p.area}</span>${p.when ? `<span>· ${p.when}</span>` : ''}<span>· ${p.kind}</span></div><h3>${title}</h3><p>${p.q}</p></div>
+    <div class="meta"><div class="top"><span>${p.area}</span>${p.when ? `<span>· ${p.when}</span>` : ''}<span>· ${p.grp === 'prod' ? 'Production' : 'Research'}</span></div><h3>${title}</h3><p>${p.q}</p></div>
     <div class="side"><span class="metric ${p.mclass||''}">${p.metric}</span>${go}</div>
   </li>`;
 }
+// [type, filter button, label, subtitle], in display order
+const G = [
+  ['demo','demo','Interactive 3D demos','run in the browser'],
+  ['video','video','Explainer videos','industrial methods on synthetic imagery'],
+  ['footage','video','Project videos','real footage of working systems'],
+  ['explorer','explorer','Interactive explorer','step through the pipeline'],
+  ['case','case','Case study','illustrated write-up']
+];
+const ORDERED = G.flatMap(([t]) => P.filter(p => p.type === t));
 let filter = 'all';
 function render(){
-  const G = [['prod','In production','deployed on industrial lines'],['res','Research &amp; thesis','university and lab work, real footage']];
-  $('#groups').innerHTML = G.filter(([g]) => filter === 'all' || filter === g).map(([g,label,sub]) =>
-    `<div class="group-label"><b>${label}</b> · ${sub}</div><ul class="list">${P.filter(p => p.grp === g).map(rowHTML).join('')}</ul>`).join('');
+  $('#groups').innerHTML = G.filter(([, f]) => filter === 'all' || filter === f).map(([t,,label,sub]) =>
+    `<div class="group-label"><b>${label}</b> · ${sub}</div><ul class="list">${P.filter(p => p.type === t).map(rowHTML).join('')}</ul>`).join('');
 }
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
   filter = b.dataset.f; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
@@ -456,7 +456,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 render();
 
 // --- viewer
-const V = P.filter(p => !p.url);
+const V = ORDERED.filter(p => !p.url);
 const dlg = $('#dlg'), vid = $('#dVideo'), img = $('#dImg'), frame = $('#dFrame'), msg = $('#pmsg');
 function unloadFrame(){ frame.hidden = true; frame.removeAttribute('src'); $('#player').classList.remove('demo'); dlg.classList.remove('wide'); $('#dLink').hidden = true; }
 let want = null, cur = 0;
