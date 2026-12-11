@@ -240,7 +240,7 @@
             <li>Designed and deployed vision and control systems for robotic assembly and inspection lines: printer assembly, PCB screwdriving, automotive connectors and engine cylinder blocks.</li>
             <li>Built RGB-D tilt estimation that corrects the robot's tool pose on about 1,500 products a day, with 100% accuracy to date.</li>
             <li>Developed Modbus TCP control software and line-PLC integration for a vision-inspection cell running about 1,000 parts a day.</li>
-            <li>Applied deep-learning segmentation, object detection and CNN feature extraction to ROI selection, part identification and cable pick-point planning.</li>
+            <li>Applied FastSAM, YOLO and ResNet34 features to ROI selection, part identification and cable pick-point planning.</li>
           </ul>
         </div>
       </li>
@@ -385,26 +385,26 @@ const P = [
    pts:['Template matching locates the connector anywhere in the frame','Blur, threshold and morphology isolate the pins','Tilt and x/z shift measured from key pin centres','100% accuracy to date: all 5 flags raised were confirmed calibration faults'],
    stack:'Python · OpenCV · NumPy', synthetic:true},
   {id:'fastsam', type:'video', grp:'prod', area:'Machine vision · Deep learning', kind:'Explainer', dur:'0:52', metric:'In production',
-   title:'Template-guided ROI selection with zero-shot segmentation',
+   title:'Template-guided ROI selection with FastSAM',
    q:'Finding the inspection region in any frame from a single reference patch, with no training.',
-   desc:'A segmentation model proposes every object mask; area gating, CNN feature similarity to a template and a weighted score select the inspection region.',
+   desc:'FastSAM proposes every object mask; area gating, ResNet34 similarity to a template and a weighted score select the inspection region.',
    pts:['Zero-shot segmentation of the full image','Area-ratio gate removes background and fragments','Cosine similarity to a single template patch','Weighted score of similarity, area and centrality'],
-   stack:'PyTorch · Segmentation · CNN features · OpenCV', synthetic:true},
+   stack:'PyTorch · FastSAM · ResNet34 · OpenCV', synthetic:true},
   {id:'ids', type:'video', grp:'prod', area:'Machine vision · Deep learning', kind:'Explainer', dur:'0:53', metric:'In production',
-   title:'Reference-guided ID assignment for object detections',
+   title:'Reference-guided ID assignment for YOLO detections',
    q:'Giving unordered detections the same fixed IDs in every frame.',
-   desc:'Spatial gating, appearance similarity and sequential one-to-one assignment turn detector boxes into stable, named parts.',
-   pts:['Distance gate around each reference box','CNN feature similarity to reference patches','Thresholding: no forced matches','Claimed detections cannot be reused'],
-   stack:'PyTorch · Object detection · CNN features · OpenCV', synthetic:true},
+   desc:'Spatial gating, appearance similarity and sequential one-to-one assignment turn YOLO boxes into stable, named parts.',
+   pts:['Distance gate around each reference box','ResNet34 similarity to reference patches','Thresholding: no forced matches','Claimed detections cannot be reused'],
+   stack:'PyTorch · YOLO · ResNet34 · OpenCV', synthetic:true},
   {id:'cable', type:'explorer', grp:'prod', area:'Machine vision · Grasp planning', kind:'Interactive', url:'https://shams888.github.io/cable_pickup/pipeline_explorer.html', metric:'Interactive explorer',
    title:'Cable pick-point pipeline explorer',
-   q:'CNN segmentation, OpenCV recovery of missed cables and one pick point per cable, step by step.'},
+   q:'YOLO segmentation, OpenCV recovery of missed cables and one pick point per cable, step by step.'},
   {id:'pyramid', type:'footage', grp:'res', area:'Robotics · Manipulation', when:'Sep – Oct 2025', kind:'Real demo', dur:'1:24', metric:'xArm 6 Lite', mclass:'plain',
    title:'Vision-guided block stacking with a 6-DoF arm',
    q:'Building multi-layer pyramids from a single side-mounted 2D camera.',
-   desc:'A low-cost, autonomous pick-and-place system on a uFactory xArm 6 Lite, combining CNN object detection, homography calibration with Z-height compensation and planned stacking sequences.',
-   pts:['Object detection finds cube centres and colours','Homography maps pixels to robot TCP coordinates','Z-height compensation for stacked layers','Full grasp, place and multi-layer stacking sequence'],
-   stack:'Python · Object detection · OpenCV · uFactory xArm 6 Lite'},
+   desc:'A low-cost, autonomous pick-and-place system on a uFactory xArm 6 Lite, combining YOLO detection, homography calibration with Z-height compensation and planned stacking sequences.',
+   pts:['YOLO detects cube centres and colours','Homography maps pixels to robot TCP coordinates','Z-height compensation for stacked layers','Full grasp, place and multi-layer stacking sequence'],
+   stack:'Python · YOLO · OpenCV · uFactory xArm 6 Lite'},
   {id:'cutter', type:'footage', grp:'res', area:'Automation · Thesis', when:'May 2023 – Jun 2024', kind:'Real demo', dur:'1:51', metric:'PEC-funded thesis', mclass:'alt',
    title:'Autonomous precision paper-cutting machine',
    q:'From industry visits to a PLC- and HMI-controlled machine that cuts any length on demand.',
