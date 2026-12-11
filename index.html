@@ -444,10 +444,10 @@ function rowHTML(p){
 }
 // [type, filter button, label, subtitle], in display order
 const G = [
+  ['explorer','explorer','Interactive explorer','step through the pipeline'],
   ['demo','demo','Interactive 3D demos','run in the browser'],
   ['video','video','Explainer videos','industrial methods on synthetic imagery'],
   ['footage','video','Project videos','real footage of working systems'],
-  ['explorer','explorer','Interactive explorer','step through the pipeline'],
   ['case','case','Case study','illustrated write-up']
 ];
 const ORDERED = G.flatMap(([t]) => P.filter(p => p.type === t));
